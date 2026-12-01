@@ -1,5 +1,5 @@
 import type {ImportResult,Resume,Scan} from "./model.ts";
-import {initialCv,type CvOptions} from "./cv.ts";
+import {initialCv,templateIds,type CvOptions} from "./cv.ts";
 export const storageKey="devproof:workspace:v1";
 export type Snapshot={version:1;savedAt:string;result:ImportResult;selected:string[];scans:Record<string,Scan>;names:Record<string,string>;resume:Resume;notes:Record<string,string>;options:CvOptions;job:string;demo:boolean};
 const object=(v:unknown):v is Record<string,unknown>=>typeof v==="object"&&v!==null&&!Array.isArray(v);
@@ -12,7 +12,8 @@ function repo(v:unknown){return object(v)&&string(v.name,100)&&/^[a-zA-Z0-9_.-]+
 function entry(v:unknown){return object(v)&&["id","title","organization","period","detail"].every(k=>string(v[k],4000));}
 function options(v:unknown){if(!object(v)||!object(v.design))return false;const d=v.design;
  const defaults=initialCv(),dd=defaults.design;
- if(!["classic","modern","compact"].includes(String(v.template))||!bool(v.showLinks)||!list(v.order)||!list(v.hiddenSkills)||!dict(v.projects,x=>object(x)&&Object.keys(x).every(k=>["title","role","bullets","excluded"].includes(k))&&Object.entries(x).every(([k,y])=>k==="excluded"?bool(y):string(y,4000))))return false;
+ if(!templateIds.some(id=>id===v.template)||!bool(v.showLinks)||!list(v.order)||!list(v.hiddenSkills)||!dict(v.projects,x=>object(x)&&Object.keys(x).every(k=>["title","role","bullets","excluded"].includes(k))&&Object.entries(x).every(([k,y])=>k==="excluded"?bool(y):string(y,4000))))return false;
+ if(v.coreSkills!==undefined&&!list(v.coreSkills,5)||v.skillOrder!==undefined&&!list(v.skillOrder))return false;
  if(!["extraSkills","phone","linkedin","certifications","languages"].every(k=>string(v[k],4000)))return false;
  if(!Array.isArray(v.work)||v.work.length>100||!v.work.every(entry)||!Array.isArray(v.study)||v.study.length>100||!v.study.every(entry))return false;
  const enumFields:Record<string,string[]>={font:["sans","serif","mono"],align:["left","center"],layout:["single","columns"],paper:["A4","Letter"],rule:["line","none","solid"],bullet:["disc","square","dash"],photoSource:["github","upload"],photoShape:["circle","rounded","square"],photoSide:["left","right"]};

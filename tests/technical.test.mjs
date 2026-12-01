@@ -1,0 +1,7 @@
+import test from "node:test";import assert from "node:assert/strict";import {technicalEvidence,pillarCounts,practiceQuestions,pillarFor} from "../src/lib/technical.ts";import {initialCv} from "../src/lib/cv.ts";
+const url="https://github.com/example/api/blob/"+"a".repeat(40)+"/test.js";
+const repo={name:"api",language:"JavaScript"},e={skill:"Testes automatizados",kind:"file",detail:"Arquivo de teste presente",url};
+const group={name:"API",repos:[repo],skills:["JavaScript","Testes automatizados"],evidence:[e],description:"API"};
+test("pilares contam somente sinais coletados",()=>{const rows=technicalEvidence([group],{api:{evidence:[e]}},initialCv());assert.equal(rows.length,1);assert.equal(pillarCounts(rows).find(x=>x.id==="quality").count,1);assert.equal(technicalEvidence([group],{},initialCv()).length,0);assert.equal(pillarFor("TypeScript","file"),"other");});
+test("roteiros preservam contexto e não inventam validações",()=>{const cards=practiceQuestions([group],"mid");assert.equal(cards.length,4);assert.ok(cards.every(c=>c.context.includes("api")));assert.equal(cards.find(c=>c.theme==="quality").source,url);assert.equal(new Set(cards.map(c=>c.id)).size,4);assert.notEqual(cards[0].id,practiceQuestions([group],"intern")[0].id);});
+test("uso no currículo respeita visibilidade",()=>{const o=initialCv();o.projects.API={excluded:true};o.design.hidden=["skills"];assert.equal(technicalEvidence([group],{api:{evidence:[e]}},o)[0].used,false);});
