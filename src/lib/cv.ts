@@ -8,8 +8,8 @@ export function defaultDesign():CvDesign{return {accent:"#244c72",font:"sans",si
 export function sectionList(design:CvDesign){const items=[...sectionDefaults.map(([id,title])=>({id,title})),...design.custom.map(({id,title})=>({id,title}))];const positions=new Map(design.order.map((id,i)=>[id,i]));return items.sort((a,b)=>(positions.get(a.id)??9999)-(positions.get(b.id)??9999)).map(item=>({...item,title:Object.hasOwn(design.titles,item.id)?design.titles[item.id]:item.title}));}
 export function githubAvatar(value:string){try{const url=new URL(value);return url.protocol==="https:"&&url.hostname==="avatars.githubusercontent.com"&&!url.username&&!url.password?url.href:"";}catch{return "";}}
 export function avatarSource(design:CvDesign,avatar:string){if(!design.photo)return "";return design.photoSource==="upload"?(/^data:image\/(?:jpeg|png|webp);base64,/.test(design.photoData)?design.photoData:""):githubAvatar(avatar);}
-export type CvOptions={template:"classic"|"modern"|"compact";projects:Record<string,ProjectEdit>;order:string[];hiddenSkills:string[];extraSkills:string;phone:string;linkedin:string;certifications:string;languages:string;work:Entry[];study:Entry[];showLinks:boolean;design:CvDesign};
-export function initialCv():CvOptions{return {template:"classic",projects:{},order:[],hiddenSkills:[],extraSkills:"",phone:"",linkedin:"",certifications:"",languages:"",work:[],study:[],showLinks:true,design:defaultDesign()};}
+export type CvOptions={template:"classic"|"modern"|"compact";projects:Record<string,ProjectEdit>;order:string[];hiddenSkills:string[];skillOrder?:string[];coreSkills?:string[];extraSkills:string;phone:string;linkedin:string;certifications:string;languages:string;work:Entry[];study:Entry[];showLinks:boolean;design:CvDesign};
+export function initialCv():CvOptions{return {template:"classic",projects:{},order:[],hiddenSkills:[],skillOrder:[],coreSkills:[],extraSkills:"",phone:"",linkedin:"",certifications:"",languages:"",work:[],study:[],showLinks:true,design:defaultDesign()};}
 export function projectEdit(options:CvOptions,name:string):ProjectEdit{return Object.hasOwn(options.projects,name)?options.projects[name]:{};}
 export function displayName(name:string){return name.replace(/[-_]+/g," ").replace(/\b\p{L}/gu,c=>c.toUpperCase());}
 export function lines(value:string){return value.split(/\r?\n/).map(s=>s.trim().replace(/^[-•]\s*/,"")).filter(Boolean);}
@@ -19,7 +19,13 @@ export function cvProjects(groups:Group[],options:CvOptions){
  return [...visible].sort((a,b)=>(index.get(a.name)??99999)-(index.get(b.name)??99999));
 }
 export function cvSkills(groups:Group[],options:CvOptions){
- return [...new Set([...cvProjects(groups,options).flatMap(g=>g.skills).filter(s=>!["Testes automatizados","Documentação"].includes(s)),...options.extraSkills.split(/[,;\n]/).map(s=>s.trim()).filter(Boolean)])].filter(s=>!options.hiddenSkills.includes(s)).sort((a,b)=>a.localeCompare(b,"pt-BR"));
+ const detected=[...new Set([...cvProjects(groups,options).flatMap(g=>g.skills).filter(s=>!["Testes automatizados","Documentação"].includes(s)),...options.extraSkills.split(/[,;\n]/).map(s=>s.trim()).filter(Boolean)])].filter(s=>!options.hiddenSkills.includes(s));
+ const order=Array.isArray(options.skillOrder)?options.skillOrder:[];
+ return [...new Set([...order.filter(s=>detected.includes(s)),...detected])];
+}
+export function cvCoreSkills(groups:Group[],options:CvOptions){
+ const core=Array.isArray(options.coreSkills)?options.coreSkills:[];
+ return cvSkills(groups,options).filter(s=>core.includes(s)).slice(0,5);
 }
 export function suggestedBullets(group:Group):string[]{
  const e=group.evidence;
@@ -53,7 +59,7 @@ export function cvText(resume:Resume,groups:Group[],notes:Record<string,string>,
  const projects=cvProjects(groups,options),skills=cvSkills(groups,options),d=options.design;
  const entries=(items:Entry[])=>items.flatMap(x=>[[x.title,x.organization,x.period].filter(Boolean).join(" | "),...lines(x.detail).map(s=>"- "+s)]).filter(Boolean).join("\n");
  const content:Record<string,string>=Object.create(null);
- content.summary=resume.summary;content.skills=skills.join(", ");content.experience=[resume.experience,entries(options.work)].filter(Boolean).join("\n");
+ content.summary=resume.summary;const core=cvCoreSkills(groups,options);content.skills=[core.length?"Tecnologias principais: "+core.join(", "):"",skills.filter(s=>!core.includes(s)).join(", ")].filter(Boolean).join("\n");content.experience=[resume.experience,entries(options.work)].filter(Boolean).join("\n");
  content.projects=projects.map(g=>{const e=projectEdit(options,g.name),stack=g.skills.filter(s=>!options.hiddenSkills.includes(s));return [e.title||displayName(g.name),e.role,Object.hasOwn(notes,g.name)?notes[g.name]:g.description,...lines(e.bullets||"").map(s=>"- "+s),d.showProjectStack&&stack.length?"Tecnologias: "+stack.join(", "):"",options.showLinks?g.repos.map(r=>r.url).join("\n"):""].filter(Boolean).join("\n");}).join("\n\n");
  content.education=[resume.education,entries(options.study)].filter(Boolean).join("\n");content.certifications=options.certifications;content.languages=options.languages;
  for(const section of d.custom)content[section.id]=section.content;
