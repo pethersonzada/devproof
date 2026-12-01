@@ -52,7 +52,7 @@
 @media screen{
  .cv-studio .resume-preview{width:100%;max-width:none;min-width:0}
  .cv-page-viewport{position:relative;width:100%;overflow:hidden;min-width:0}
- .cv-page-stage{width:max-content;transform-origin:top left}
+ .cv-page-stage{width:max-content;margin-inline:auto}
  .cv-document.cv-custom{position:relative;box-sizing:border-box;width:var(--cv-width);max-width:none;min-height:var(--cv-height);padding:var(--cv-margin);font-size:var(--cv-size);line-height:var(--cv-leading);height:auto;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}
  .cv-document.cv-custom h1{font-size:var(--cv-name)}
  .cv-document.cv-custom h2{font-size:1em}
@@ -63,10 +63,10 @@
  .cv-page-guide span{position:absolute;right:var(--cv-margin);bottom:.35em;font:400 8pt/1.2 Arial,sans-serif;color:#475569;background:#fff;padding:1px 4px}
  /* O salvamento integral do workspace continua disponível fora do editor.
     Nesta tela o rascunho tem persistência automática e backup próprio. */
- .app-shell:has(.cv-studio) .session-tools>button:first-of-type{display:none}
+ .app-shell:has(.cv-studio) .session-tools>button:first-of-type{display:initial}
 }
 @media screen and (min-width:1150px){
- .cv-studio .cv-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:start;gap:1rem}
+ .cv-studio .cv-grid{grid-template-columns:420px minmax(0,1fr);align-items:start;gap:1rem}
  .cv-studio .editor{min-width:0}
 }
 @media screen and (max-width:1149px){
@@ -81,7 +81,7 @@
 }
 @media print{
  .cv-mobile-switch,.cv-page-guide{display:none!important}
- .cv-studio .resume-preview,.cv-page-viewport,.cv-page-stage{display:block!important;width:auto!important;height:auto!important;max-width:none!important;min-height:0!important;overflow:visible!important;transform:none!important}
+ .cv-studio .resume-preview,.cv-page-viewport,.cv-page-stage{display:block!important;width:auto!important;height:auto!important;max-width:none!important;min-height:0!important;overflow:visible!important;transform:none!important;zoom:1!important}
  #print-resume.cv-custom{width:100%!important;max-width:none!important;padding:0!important;margin:0!important;font-size:var(--cv-size)!important;line-height:var(--cv-leading)!important;min-height:0!important;aspect-ratio:auto!important}
  #print-resume.cv-custom h1{font-size:var(--cv-name)!important}
  #print-resume.cv-custom h2{font-size:1em!important}

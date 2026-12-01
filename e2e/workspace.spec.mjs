@@ -15,20 +15,21 @@ test("Fluxo completo: importar, agrupar, analisar, comparar e exportar",async({p
  await page.getByRole("button",{name:"Importar projetos"}).click();
  await expect(page.getByRole("heading",{name:"Pessoa de teste"})).toBeVisible();
  await expect(page.locator(".hero")).toHaveCount(0);
+ await page.getByLabel("Opções da sessão").click();
  await page.getByRole("button",{name:"Ativar tema escuro"}).click();
  await expect(page.locator(".app-root")).toHaveAttribute("data-theme","dark");
- await page.getByRole("button",{name:"Ativar tema claro"}).click();
+ await page.getByRole("button",{name:"Ativar tema claro"}).click();await page.getByLabel("Opções da sessão").click();
  await page.getByRole("button",{name:"Só selecionados"}).click();
  await expect(page.locator(".repo")).toHaveCount(2);
  await page.getByRole("button",{name:"Só selecionados"}).click();
- await page.getByRole("button",{name:"Aplicar sugestões de grupo"}).click();
+ await page.getByRole("button",{name:"Aplicar sugestões de grupo"}).click();await page.locator(".repo-options summary").first().click();
  await expect(page.getByLabel("Grupo de bevans-webapp")).toHaveValue("bevans");
  await page.getByRole("button",{name:"Analisar selecionados"}).click();
  await expect(page.getByRole("heading",{name:"O que os projetos demonstram"})).toBeVisible();
  await expect(page.getByRole("heading",{name:"bevans",exact:true})).toBeVisible();
  await expect(page.locator(".proof-card")).toHaveCount(1);
  await expect(page.getByRole("link",{name:"Fonte"})).toHaveCount(2);
- await page.getByRole("button",{name:"Vaga e entrevista"}).click();
+ await page.getByRole("button",{name:"Vaga e entrevista"}).click();await page.getByText("Comparar requisitos de uma vaga",{exact:true}).click();
  await page.getByLabel("Descrição da vaga").fill("desenvolvedor");
  await expect(page.getByRole("heading",{name:"Precisamos de requisitos técnicos"})).toBeVisible();
  await expect(page.locator(".match-grid")).toHaveCount(0);
@@ -130,7 +131,7 @@ test("Demonstração sem API, salvamento automático e recuperação",async({pag
  await page.goto("/");await page.getByRole("button",{name:"Experimentar sem GitHub"}).click();
  await expect(page.locator("#print-resume")).toContainText("Alex Exemplo");await expect(page.getByText("DEMONSTRAÇÃO FICTÍCIA")).toBeVisible();
  await page.getByLabel("Nome",{exact:true}).fill("Pessoa revisada");await expect(page.locator(".cv-metrics")).toContainText("Salvo automaticamente");await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem("devproof:resume-draft:v1:demo")||"{}").resume?.name)).toBe("Pessoa revisada");
- const download=page.waitForEvent("download");await page.getByRole("button",{name:"Baixar backup"}).click();expect((await download).suggestedFilename()).toBe("devproof-projeto.json");
+ await page.getByLabel("Opções da sessão").click();const download=page.waitForEvent("download");await page.getByRole("button",{name:"Baixar backup"}).click();expect((await download).suggestedFilename()).toBe("devproof-projeto.json");
  await page.reload();await page.getByRole("button",{name:"Experimentar sem GitHub"}).click();await page.getByRole("button",{name:"Recuperar rascunho local"}).click();await expect(page.locator("#print-resume")).toContainText("Pessoa revisada");expect(calls).toBe(0);
 });
 
@@ -214,8 +215,8 @@ test("Dossiês, simulação de entrevista e cinco modelos em desktop e celular",
 test("Sistema visual e navegação principal preservam a folha e os controles",async({page})=>{
  await page.setViewportSize({width:1366,height:768});await page.goto("/");await page.getByRole("button",{name:"Experimentar sem GitHub"}).click();
  const nav=page.getByRole("navigation",{name:"Etapas do DevProof"});await expect(nav).toBeVisible();await expect(nav.getByRole("button",{name:"Currículo",exact:true})).toHaveAttribute("aria-current","step");
- await expect(page.locator(".app-root")).toHaveCSS("background-color","rgb(248, 250, 252)");await expect(page.locator(".profile-initial")).toHaveCSS("width","48px");
- await expect(page.locator(".cv-studio .editor")).toHaveCSS("width","440px");await expect(page.locator(".cv-studio .editor")).toHaveCSS("overflow-y","auto");
+ await expect(page.locator(".app-root")).toHaveCSS("background-color","rgb(248, 250, 252)");await expect(page.locator(".profile-initial")).toHaveCSS("width","40px");
+ await expect(page.locator(".cv-studio .editor")).toHaveCSS("width","420px");await expect(page.locator(".cv-studio .editor")).toHaveCSS("overflow-y","auto");
  await expect(page.locator(".cv-page-viewport")).toHaveCSS("background-color","rgb(255, 255, 255)");
  await page.setViewportSize({width:390,height:844});await expect(nav).toBeVisible();await expect(page.locator(".editor")).toBeVisible();await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
  await page.getByRole("button",{name:"Visualizar Folha",exact:true}).click();await expect(page.locator("#print-resume")).toBeVisible();await page.emulateMedia({media:"print"});await expect(nav).toBeHidden();await expect(page.locator("#print-resume")).toBeVisible();
@@ -232,4 +233,12 @@ test("Filtros sem overflow, evidências em linhas e editor compacto",async({page
  await cards.first().getByRole("button",{name:"Revelar roteiro de resposta"}).click();await expect(cards.first().getByText("Estrutura STAR",{exact:true})).toBeVisible();
  await page.getByRole("navigation",{name:"Etapas do DevProof"}).getByRole("button",{name:"Currículo",exact:true}).click();const nav=page.getByRole("navigation",{name:"Seções do currículo"});
  for(const width of [390,1366]){await page.setViewportSize({width,height:768});await expect(nav).toHaveCSS("height","36px");await expect.poll(()=>nav.locator("button").evaluateAll(buttons=>new Set(buttons.map(b=>Math.round(b.getBoundingClientRect().top))).size)).toBe(1);await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);}
+});
+
+test("Workspace plano, navegação exclusiva e comandos da folha",async({page})=>{
+ await page.setViewportSize({width:1366,height:768});await page.goto("/");await page.getByRole("button",{name:"Experimentar sem GitHub"}).click();const nav=page.getByRole("navigation",{name:"Etapas do DevProof"});
+ await expect(page.locator(".top-inner")).toHaveCSS("height","56px");await expect(page.locator(".profile-initial")).toHaveCSS("width","40px");await expect(page.locator(".session-tools")).toBeHidden();
+ await expect(page.locator(".workspace-content>.panel")).toHaveCount(1);await expect(page.getByLabel("Modelo da folha")).toHaveValue("classic");await page.getByLabel("Modelo da folha").selectOption("lead");await expect(page.locator("#print-resume")).toHaveClass(/template-lead/);await page.getByLabel("Idioma do currículo").selectOption("en");await expect(page.locator("#print-resume")).toHaveAttribute("lang","en");
+ await nav.getByRole("button",{name:"Vaga e entrevista"}).click();await expect(page.locator(".job-comparison-content")).toBeHidden();await expect(page.locator(".practice-card textarea")).toHaveCount(0);await expect(page.locator(".resume-panel")).toHaveCount(0);
+ for(const width of [1366,390]){await page.setViewportSize({width,height:768});await expect(nav).toBeVisible();await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);}
 });
