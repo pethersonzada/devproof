@@ -14,3 +14,75 @@
 
 
 .paper-format{font-size:11px;color:var(--muted);margin-right:auto;white-space:nowrap}
+
+/* Product polish: interaction states, loading feedback and compact tools. */
+@media screen {
+button,input,select,textarea,.repo,.practice-card,.evidence-dossier,.skill-tags>span,.example-profiles button{transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease,box-shadow 150ms ease,opacity 150ms ease}
+button:not(:disabled):hover{border-color:var(--muted)}
+.primary:not(:disabled):hover,button[aria-current]:not(:disabled):hover,button[aria-pressed=true]:not(:disabled):hover{background:var(--accent);color:var(--paper);opacity:.86}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--muted);outline-offset:2px}
+.repo:hover,.practice-card:hover,.evidence-dossier:hover{border-color:#CBD5E1}
+.repo.selected{border-color:#94A3B8}
+.landing-shell{flex:1}
+.hero{padding:72px 0 52px;gap:56px}
+.hero-text .eyebrow{letter-spacing:.1em}
+.hero h1{font-size:clamp(36px,5vw,60px);line-height:1.07;max-width:680px}
+.hero .lead{max-width:600px;font-size:15px;line-height:1.6}
+.import-form .input-row{gap:8px}
+.import-form input,.import-form .primary{height:44px}
+.input-prefix{font-weight:600}
+.example-profiles{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:14px}
+.example-profiles button{min-height:28px;padding:3px 9px;border-radius:20px;font-size:12px}
+.example-profiles button:hover{background:var(--subtle);border-color:var(--muted)}
+.launch-actions{margin-top:20px}
+.hero-preview{overflow:hidden}
+.preview-content{min-height:260px}
+.preview-evidence>div{border-bottom:1px solid var(--subtle);padding:7px 0}
+.benefits{border-block:1px solid var(--border);padding:18px 0;gap:20px}
+.benefits article{display:flex;align-items:center;gap:12px;background:transparent;border:0;border-radius:0;padding:0;position:relative}
+.benefits article:not(:last-child)::after{content:"";width:1px;height:28px;background:var(--border);position:absolute;right:0}
+.benefits h2{font-size:13px;font-weight:600;line-height:1.4;margin:0}
+.flow-number{width:28px;height:28px;border-radius:50%;border:1px solid var(--border);background:var(--paper);display:grid;place-items:center;flex:none;color:var(--muted);font-size:12px;font-weight:600}
+.import-skeleton{display:grid;gap:12px;align-content:start}
+.skeleton{display:block;border-radius:5px;background:linear-gradient(90deg,var(--subtle) 25%,var(--border) 50%,var(--subtle) 75%);background-size:200% 100%;animation:proof-shimmer 1.5s ease-in-out infinite}
+.skeleton-avatar{width:40px;height:40px;border-radius:50%}
+.skeleton-heading{height:14px;width:45%}
+.skeleton-row{height:20px}
+.skeleton-paper{height:60px;width:75%}
+@keyframes proof-shimmer{from{background-position:200% 0}to{background-position:0 0}}
+.live:not(:empty){border:1px solid var(--border);background:var(--paper);padding:12px 16px;border-radius:8px;margin-top:12px}
+.progress-label{font-size:12px;margin-bottom:8px;flex-wrap:wrap}
+.progress-label span:first-child{overflow-wrap:anywhere;min-width:0}
+progress::-webkit-progress-value{transition:width 150ms ease}
+.scan-skeleton{display:grid;grid-template-columns:1fr 1fr .5fr;gap:8px;margin-top:10px}
+.scan-skeleton .skeleton{height:8px}
+.repo-metadata{justify-content:space-between;gap:10px}
+.repo-status{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:11px;min-width:72px}
+.repo-status::before{content:"";width:7px;height:7px;border-radius:50%;background:#94A3B8;flex:none}
+.repo-status[data-state=done]::before{background:#16A34A}
+.repo-status[data-state=partial]::before{background:#D97706}
+.repo-status[data-state=error]::before{background:#DC2626}
+.repo-metadata>span:last-child{white-space:nowrap;min-width:32px;text-align:right}
+.repo-view-grid .repo-metadata{justify-content:space-between}
+.evidence-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.evidence-actions button{min-height:30px;font-size:12px;padding:4px 8px;border-color:var(--border)}
+.interview-focus .practice-card{padding:24px;animation:question-enter 150ms ease both}
+.interview-focus .practice-card h3{font-size:18px;line-height:1.5}
+@keyframes question-enter{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.practice-navigation>span{text-align:center;font-weight:600;font-size:13px}
+.keyboard-hint{display:block;font-weight:400;margin-top:3px}
+kbd{font:11px var(--mono);border:1px solid var(--border);border-radius:3px;background:var(--paper);padding:1px 4px}
+.practice-done{font-size:11px;color:#15803D;font-weight:600}
+.cv-stack-picker .cv-tabs{flex-wrap:wrap}
+.cv-stack-picker .cv-tabs button{flex:0 1 auto}
+.cv-preview-toolbar .zoom-control{flex:0 0 auto}
+.zoom-control select{min-width:64px}
+.toast-region{position:fixed;bottom:20px;right:20px;z-index:30;max-width:calc(100vw - 40px);pointer-events:none}
+.toast{display:flex;align-items:center;gap:10px;pointer-events:auto;padding:10px 12px;background:var(--ink);color:var(--paper);border:1px solid var(--border);border-radius:8px;font-size:13px;box-shadow:0 4px 16px #0F172A15;animation:question-enter 150ms ease both;overflow-wrap:anywhere}
+.toast-check{font-size:14px;font-weight:600;flex:none}
+.toast button{min-height:26px;padding:2px 7px;background:transparent;color:inherit;border:0;flex:none}
+@media(max-width:1050px){.hero{padding:40px 0 32px;gap:24px}}
+@media(max-width:600px){.hero{padding:32px 0 24px}.hero h1{font-size:38px}.hero .lead{font-size:14px}.benefits{gap:14px}.benefits article:not(:last-child)::after{display:none}.repo-status{min-width:0}.repo-metadata{gap:6px}.repo-metadata>span:last-child{min-width:0}.interview-focus .practice-card{padding:16px}.interview-focus .practice-card h3{font-size:16px}.keyboard-hint{display:none}.toast-region{bottom:12px;right:12px;max-width:calc(100vw - 24px)}}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
+@media print{.toast-region,.zoom-control{display:none!important}}
