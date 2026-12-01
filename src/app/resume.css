@@ -24,3 +24,68 @@
  .cv-document.cv-custom section {overflow-wrap:anywhere;}
 }
 @media print { .cv-studio .resume-preview {container-type:normal!important;} }
+
+
+/* Composição editorial: a folha mantém dimensões físicas; apenas a sua
+   representação na tela é escalada pelo PaperFrame. */
+.cv-studio .cv-main-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}
+.cv-studio .cv-main-tabs button{min-height:42px;font-weight:650;text-align:center}
+.cv-studio .cv-content-tabs{margin-top:-.35rem}
+.cv-studio .cv-content-tabs button{flex:1;min-height:36px}
+.cv-studio .cv-editorial-settings{margin-block:.75rem}
+.cv-editorial-settings select{display:block;width:100%;min-height:42px;margin-top:.3rem;border:1px solid var(--strong-border);border-radius:8px;background:var(--paper);color:var(--ink);padding:.45rem;font:inherit}
+.cv-backup-actions{display:grid;gap:.55rem;margin-block:1rem}
+.cv-mobile-switch{display:none}
+.cv-document.cv-custom .cv-document-header,.cv-document.cv-custom h2{border-width:1px}
+.cv-document.cv-custom .cv-doc-row{display:flex;align-items:baseline;justify-content:space-between;gap:1em}
+.cv-document.cv-custom .cv-doc-row h3{flex:1;min-width:0}
+.cv-document.cv-custom .cv-doc-row span{text-align:right;font-variant-numeric:tabular-nums;flex:0 1 auto;white-space:normal}
+.cv-document.cv-custom .cv-document-entry,.cv-document.cv-custom .resume-project{break-inside:avoid;page-break-inside:avoid}
+.cv-document.cv-custom h2,.cv-document.cv-custom h3{break-after:avoid;page-break-after:avoid}
+.cv-document.cv-custom p,.cv-document.cv-custom li{orphans:2;widows:2}
+.cv-document.cv-custom .cv-contact a{color:var(--cv-accent);text-decoration:underline;text-underline-offset:.12em}
+.cv-document.cv-custom .cv-contact span{overflow-wrap:anywhere}
+.cv-document.cv-custom .cv-stack{margin-top:.25em}
+.cv-document.cv-custom.template-compact h2{letter-spacing:.045em}
+.cv-document.cv-custom.template-modern h2{letter-spacing:.08em}
+.cv-document.cv-custom.template-classic h2{letter-spacing:.035em}
+@media screen{
+ .cv-studio .resume-preview{width:100%;max-width:none;min-width:0}
+ .cv-page-viewport{position:relative;width:100%;overflow:hidden;min-width:0}
+ .cv-page-stage{width:max-content;transform-origin:top left}
+ .cv-document.cv-custom{position:relative;box-sizing:border-box;width:var(--cv-width);max-width:none;min-height:var(--cv-height);padding:var(--cv-margin);font-size:var(--cv-size);line-height:var(--cv-leading);height:auto;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}
+ .cv-document.cv-custom h1{font-size:var(--cv-name)}
+ .cv-document.cv-custom h2{font-size:1em}
+ .cv-document.cv-custom h3{font-size:1.02em}
+ .cv-document.cv-custom .cv-avatar{width:var(--cv-photo);max-width:32%}
+ .cv-document.cv-custom[data-layout=columns] .cv-document-body{columns:2}
+ .cv-page-guide{position:absolute;top:calc(var(--cv-height) - 1px);left:0;right:0;border-top:1px dashed #64748b;pointer-events:none;z-index:1}
+ .cv-page-guide span{position:absolute;right:var(--cv-margin);bottom:.35em;font:400 8pt/1.2 Arial,sans-serif;color:#475569;background:#fff;padding:1px 4px}
+ /* O salvamento integral do workspace continua disponível fora do editor.
+    Nesta tela o rascunho tem persistência automática e backup próprio. */
+ .app-shell:has(.cv-studio) .session-tools>button:first-of-type{display:none}
+}
+@media screen and (min-width:1150px){
+ .cv-studio .cv-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:start;gap:1rem}
+ .cv-studio .editor{min-width:0}
+}
+@media screen and (max-width:1149px){
+ .cv-studio .cv-mobile-switch{display:grid;grid-template-columns:1fr 1fr;gap:.35rem;margin-bottom:.85rem;padding:.3rem;background:var(--subtle);border-radius:10px}
+ .cv-mobile-switch button{background:transparent;border-color:transparent;min-height:44px}
+ .cv-mobile-switch button[aria-pressed=true]{background:var(--paper);border-color:var(--strong-border);color:var(--accent-text)}
+ .cv-studio .cv-grid{grid-template-columns:minmax(0,1fr)}
+ .cv-studio[data-mobile-view=edit] .resume-preview,.cv-studio[data-mobile-view=preview] .editor{display:none}
+ .cv-studio .cv-metrics{font-size:.75rem}
+ .cv-studio .cv-entry-head{flex-wrap:wrap}
+ .cv-studio .cv-move{flex-wrap:wrap}
+}
+@media print{
+ .cv-mobile-switch,.cv-page-guide{display:none!important}
+ .cv-studio .resume-preview,.cv-page-viewport,.cv-page-stage{display:block!important;width:auto!important;height:auto!important;max-width:none!important;min-height:0!important;overflow:visible!important;transform:none!important}
+ #print-resume.cv-custom{width:100%!important;max-width:none!important;padding:0!important;margin:0!important;font-size:var(--cv-size)!important;line-height:var(--cv-leading)!important;min-height:0!important;aspect-ratio:auto!important}
+ #print-resume.cv-custom h1{font-size:var(--cv-name)!important}
+ #print-resume.cv-custom h2{font-size:1em!important}
+ #print-resume.cv-custom h3{font-size:1.02em!important}
+ #print-resume.cv-custom .cv-document-header,#print-resume.cv-custom h2{border-width:1px}
+ #print-resume.cv-custom .cv-document-entry,#print-resume.cv-custom .resume-project{break-inside:avoid;page-break-inside:avoid}
+}
