@@ -36,3 +36,16 @@ test("consulta código e commits de forma limitada e vinculada ao snapshot",asyn
  throw Error("Unexpected URL");});
  const scan=await scanRepo("example","devproof");assert.ok(scan.signals.some(x=>x.label==="Rotas HTTP"&&x.url.endsWith("/src/app/api/route.ts")));assert.equal(scan.contribution.matched,1);assert.equal(scan.contribution.sampled,3);assert.equal(scan.contribution.linked,2);assert.equal(scan.contribution.commits.length,1);assert.ok(!JSON.stringify(scan).includes("not-returned"));assert.ok(paths.some(p=>p.includes("sha="+sha+"&per_page=30")));
 });
+
+test("token opcional é enviado apenas no cabeçalho e tamanho público é preservado",async t=>{
+ const previous=process.env.GITHUB_TOKEN;process.env.GITHUB_TOKEN="token-de-teste";
+ try{t.mock.method(globalThis,"fetch",async(url,options)=>{assert.equal(options.headers.Authorization,"Bearer token-de-teste");assert.ok(!url.includes("token-de-teste"));return url.endsWith("/users/example")?json({login:"example",avatar_url:"",public_repos:1}):json([{...meta,size:2048}]);});const result=await importProfile("example");assert.equal(result.repos[0].sizeKb,2048);}finally{if(previous===undefined)delete process.env.GITHUB_TOKEN;else process.env.GITHUB_TOKEN=previous;}
+});
+test("preserva página importada quando a próxima sofre rate limit",async t=>{
+ t.mock.method(globalThis,"fetch",async url=>url.endsWith("/users/example")?json({login:"example",avatar_url:"",public_repos:120}):url.endsWith("page=1")?json([meta],200,{link:'<https://api.github.com/users/example/repos?page=2>; rel="next"'}):json({},429));
+ const result=await importProfile("example");assert.equal(result.repos.length,1);assert.equal(result.rateLimited,true);assert.equal(result.truncated,true);
+});
+test("interrompe chamadas adicionais e preserva evidências ao atingir o limite durante análise",async t=>{
+ const paths=[];t.mock.method(globalThis,"fetch",async url=>{paths.push(url);if(url.endsWith("/repos/example/devproof"))return json(meta);if(url.endsWith("/commits/main"))return json({sha,commit:{tree:{sha}}});if(url.includes("/git/trees/"))return json({tree:[{path:"package.json",type:"blob",sha,size:50},{path:"src/app/api/route.ts",type:"blob",sha:"b".repeat(40),size:50}],truncated:false});return json({},429);});
+ const result=await scanRepo("example","devproof");assert.equal(result.partial,true);assert.equal(result.rateLimited,true);assert.equal(result.commit,sha);assert.equal(paths.length,4);assert.ok(result.evidence.length>0);
+});

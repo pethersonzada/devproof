@@ -8,7 +8,7 @@ const bool=(v:unknown):v is boolean=>typeof v==="boolean";
 const list=(v:unknown,max=1000):v is string[]=>Array.isArray(v)&&v.length<=max&&v.every(x=>string(x,400));
 function dict(v:unknown,test:(x:unknown)=>boolean,max=1000){return object(v)&&Object.keys(v).length<=max&&Object.values(v).every(test);}
 function github(v:unknown){if(!string(v,2000))return false;try{const u=new URL(v);return u.protocol==="https:"&&u.hostname==="github.com"&&!u.username&&!u.password;}catch{return false;}}
-function repo(v:unknown){return object(v)&&string(v.name,100)&&/^[a-zA-Z0-9_.-]+$/.test(v.name)&&string(v.owner,40)&&/^[a-zA-Z0-9-]+$/.test(v.owner)&&github(v.url)&&string(v.description)&&string(v.language,100)&&string(v.updatedAt,100)&&bool(v.fork)&&bool(v.archived)&&string(v.branch,300)&&typeof v.stars==="number"&&Number.isFinite(v.stars);}
+function repo(v:unknown){return object(v)&&string(v.name,100)&&/^[a-zA-Z0-9_.-]+$/.test(v.name)&&string(v.owner,40)&&/^[a-zA-Z0-9-]+$/.test(v.owner)&&github(v.url)&&string(v.description)&&string(v.language,100)&&string(v.updatedAt,100)&&bool(v.fork)&&bool(v.archived)&&string(v.branch,300)&&typeof v.stars==="number"&&Number.isFinite(v.stars)&&(v.sizeKb===undefined||typeof v.sizeKb==="number"&&Number.isFinite(v.sizeKb)&&v.sizeKb>=0);}
 function entry(v:unknown){return object(v)&&["id","title","organization","period","detail"].every(k=>string(v[k],4000));}
 function options(v:unknown){if(!object(v)||!object(v.design))return false;const d=v.design;
  const defaults=initialCv(),dd=defaults.design;

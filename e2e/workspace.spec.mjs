@@ -185,3 +185,17 @@ test("Backup JSON do currículo e alternância mobile",async({page})=>{
  await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
  await page.getByRole("button",{name:"Editar",exact:true}).click();await expect(cv).toBeHidden();await expect(nav).toBeVisible();
 });
+
+test("Visualizações e filtros mantêm a seleção; rate limit preserva projetos",async({page})=>{
+ await page.setViewportSize({width:1366,height:768});const avatar="https://avatars.githubusercontent.com/u/42?v=4";await page.route("https://avatars.githubusercontent.com/**",r=>r.fulfill({contentType:"image/svg+xml",body:'<svg xmlns="http://www.w3.org/2000/svg" width="54" height="54"><rect width="54" height="54" fill="navy"/></svg>'}));
+ await page.route("**/api/profile?*",r=>r.fulfill({json:{...profile,profile:{...profile.profile,avatar},repos:repos.map(r=>({...r,sizeKb:1024}))}}));
+ let scans=0;await page.route("**/api/scan?*",r=>{scans++;return r.fulfill({status:429,json:{error:"Limite da API do GitHub"}});});
+ await page.goto("/");await page.getByLabel("Perfil público do GitHub").fill("example");await page.getByRole("button",{name:"Importar projetos"}).click();
+ await expect(page.locator(".profile-avatar img")).toHaveAttribute("src",avatar);
+ await page.getByRole("button",{name:"Blocos",exact:true}).click();await expect(page.locator(".repo-list")).toHaveClass(/repo-view-grid/);
+ await page.getByRole("button",{name:"Detalhes",exact:true}).click();await expect(page.locator(".repo-technical")).toHaveCount(2);await expect(page.locator(".repo-technical").first()).toContainText("1 MB");
+ await page.getByLabel("Linguagem principal").selectOption("Java");await expect(page.locator(".repo")).toHaveCount(1);await page.getByRole("button",{name:"Limpar seleção"}).click();await page.getByRole("button",{name:"Selecionar todos visíveis"}).click();await expect(page.locator(".selection-summary")).toContainText("1 selecionados");
+ await page.getByLabel("Linguagem principal").selectOption("");await page.getByRole("button",{name:"Selecionar todos visíveis"}).click();await page.getByRole("button",{name:"Lista compacta",exact:true}).click();await expect(page.locator(".repo-list")).toHaveClass(/repo-view-list/);
+ await page.setViewportSize({width:390,height:844});await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+ await page.getByRole("button",{name:"Analisar selecionados"}).click();await expect(page.locator(".repo-rate-notice")).toContainText("0 de 2 repositórios selecionados");await expect(page.locator(".proof-card")).toHaveCount(2);expect(scans).toBe(1);
+});
