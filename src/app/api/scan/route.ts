@@ -1,7 +1,6 @@
-import { scanRepo, apiFailure } from "../../../lib/github";
+import { scanRepo, apiFailure, ApiError } from "../../../lib/github";
 import { scanQuery } from "../../../lib/query-gate";
 import { username,repoName } from "../../../lib/engine";
-import { ApiError } from "../../../lib/github";
 export const runtime="nodejs";
 export async function GET(request:Request){
   const q=new URL(request.url).searchParams;
