@@ -69,14 +69,20 @@ body{font:400 14px/1.55 var(--body);background:#f8fafc;-webkit-font-smoothing:an
 .app-root .section-head{gap:16px;margin-bottom:24px;align-items:center}
 .app-root .section-head p:not(.eyebrow){font-size:14px;margin-top:6px;max-width:75ch}
 .app-root .toolbar{gap:8px;margin:16px 0}
-.app-root .search-field{height:40px;border-radius:8px;gap:8px}
-.app-root .search-field input{border:0!important;min-height:36px;padding:4px 0!important;box-shadow:none}
-.app-root .search-field:focus-within{box-shadow:var(--ring);border-color:var(--accent)}
-.app-root .repo-toolbar{align-items:flex-end}
-.app-root .repo-language-filter{flex:0 1 200px;gap:6px}
-.app-root .repo-view-toolbar{gap:12px;margin:16px 0}
-.app-root .repo-view-switch{padding:3px;gap:4px;border-radius:8px}
-.app-root .repo-view-switch button{min-height:32px;padding:4px 10px;background:transparent;border-color:transparent;box-shadow:none}
+.app-root .repo-toolbar{display:flex;flex-direction:column;align-items:stretch;width:100%;min-width:0;box-sizing:border-box;gap:12px}
+.app-root .repo-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;width:100%;min-width:0;box-sizing:border-box}
+.app-root .repo-filter-row .search-field{display:flex;align-items:center;flex:1 1 240px;min-width:min(240px,100%);max-width:100%;height:40px;padding:0 12px;gap:8px;border:1px solid var(--strong-border);border-radius:8px;background:var(--paper);box-sizing:border-box}
+.app-root .repo-filter-row .search-field svg{display:block;flex:none;width:18px;height:18px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--meta)}
+.app-root .repo-filter-row .search-field input{flex:1 1 0;width:0;min-width:0;min-height:0;height:100%;padding:0!important;margin:0;border:0!important;outline:none!important;background:transparent;box-shadow:none!important;font-size:14px}
+.app-root .repo-filter-row .search-field:focus-within{box-shadow:var(--ring);border-color:var(--accent)}
+.app-root .repo-filter-row .repo-language-filter{position:relative;display:block;flex:0 1 180px;width:180px;min-width:0;max-width:100%;margin:0}
+.app-root .repo-filter-row .repo-language-filter>span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.app-root .repo-filter-row .repo-language-filter select{display:block;width:100%;height:40px;min-width:0;margin:0;padding:0 10px}
+.app-root .repo-view-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:0}
+.app-root .repo-selection-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0;max-width:100%}
+.app-root .repo-selection-actions button{min-height:36px;padding:6px 10px}
+.app-root .repo-view-switch{display:flex;flex:0 0 auto;align-items:center;height:40px;max-width:100%;padding:3px;gap:3px;border-radius:8px}
+.app-root .repo-view-switch button{min-height:32px;height:32px;padding:4px 12px;background:transparent;border-color:transparent;box-shadow:none;white-space:nowrap}
 .app-root .repo-view-switch button[aria-pressed=true]{background:var(--paper);border-color:var(--border);box-shadow:var(--shadow)}
 .app-root .selection-summary{font-size:13px;padding:10px 0;gap:12px}
 .app-root .repo-list{gap:12px}
@@ -125,12 +131,22 @@ body{font:400 14px/1.55 var(--body);background:#f8fafc;-webkit-font-smoothing:an
 .app-root .evidence-dossier{margin:16px 0}
 .app-root .evidence-dossier .section-head{margin-bottom:12px}
 .app-root .evidence-repository{border-top:1px solid var(--divider);padding-top:16px;margin-top:16px}
-.app-root .evidence-category{border:1px solid var(--border);padding:8px 12px;margin:8px 0;border-radius:8px}
-.app-root .evidence-category summary{font-size:13px;padding:8px 0}
-.app-root .evidence-list{margin:4px 0}
-.app-root .evidence-list li{padding:12px 0;border-color:var(--divider);gap:12px}
-.app-root .evidence-list strong{font-size:14px}
-.app-root .evidence-list p{font-size:13px}
+.app-root .evidence-dossier .proof-repo{margin-top:12px;padding:12px 0 0;border:0;border-top:1px solid var(--divider);border-radius:0;background:transparent}
+.app-root .evidence-dossier .proof-repo>h4{margin:0 0 8px}
+.app-root .evidence-dossier .evidence-category{border:0;border-radius:0;background:transparent;padding:0;margin:0}
+.app-root .evidence-dossier .evidence-category summary{font-size:12px;font-weight:600;padding:10px 0;border-bottom:1px solid var(--divider);color:var(--muted)}
+.app-root .evidence-dossier .evidence-category summary span{font-family:var(--mono);font-size:11px}
+.app-root .evidence-dossier .evidence-list{margin:0}
+.app-root .evidence-dossier .evidence-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:10px 0;border:0;border-bottom:1px solid var(--divider);gap:12px}
+.app-root .evidence-row-content{min-width:0;display:grid;gap:4px}
+.app-root .evidence-row-title{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.app-root .evidence-row-title .tag{min-height:22px;padding:2px 6px;font-size:11px}
+.app-root .evidence-row-title strong{display:inline;margin:0;font-size:14px;font-weight:600}
+.app-root .evidence-file-path{display:block;overflow-wrap:anywhere;font:400 12px/1.5 var(--mono);color:var(--meta)}
+.app-root .evidence-row-content p{font-size:12px;margin:0;color:var(--muted)}
+.app-root .evidence-source{white-space:nowrap;font-size:12px;font-weight:550}
+.app-root .evidence-dossier .contribution-sample{margin:0;padding:0;border:0;border-radius:0;background:transparent}
+.app-root .evidence-dossier .proof-repo>details:not(.evidence-category)>summary{font-size:12px;padding:10px 0;color:var(--muted)}
 .app-root .evidence-used,.app-root .practice-done{font-size:12px;color:var(--accent-text);font-weight:500}
 .app-root .job-result-header{background:var(--subtle);border:1px solid var(--border);padding:20px;gap:20px;margin:20px 0}
 .app-root .job-presets{gap:8px;margin:16px 0}
@@ -138,8 +154,15 @@ body{font:400 14px/1.55 var(--body);background:#f8fafc;-webkit-font-smoothing:an
 .app-root .job-source{padding:12px;background:var(--bg);border-radius:8px}
 .app-root .job-interview{margin-top:24px;padding-top:24px;border-top:1px solid var(--border)}
 .app-root .job-interview .subheading{margin:0}
-.app-root .practice-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.app-root .practice-card{display:flex;flex-direction:column;align-items:stretch;gap:12px;align-self:start}
+.app-root .interview-studio{max-width:860px;margin-inline:auto}
+.app-root .practice-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%;max-width:860px;margin-inline:auto}
+.app-root .practice-card{display:flex;flex-direction:column;align-items:stretch;gap:10px;align-self:start;width:100%;min-width:0;padding:16px 20px}
+.app-root .practice-card[data-expanded=true]{gap:14px}
+.app-root .practice-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.app-root .practice-actions button{min-height:36px;font-size:13px}
+.app-root .practice-answer{display:grid;gap:12px;padding-top:12px;border-top:1px solid var(--divider)}
+.app-root .practice-answer>button{justify-self:end}
+.app-root .practice-answer-toggle[aria-expanded=true]{background:var(--subtle);border-color:var(--strong-border)}
 .app-root .practice-card h3{font-size:16px!important;font-weight:600;line-height:1.55;margin:0}
 .app-root .practice-meta{gap:8px}
 .app-root .practice-context{padding:12px 14px;margin:0;background:var(--bg);border:1px solid var(--border);border-radius:8px;font-size:13px}
@@ -159,8 +182,12 @@ body{font:400 14px/1.55 var(--body);background:#f8fafc;-webkit-font-smoothing:an
 .app-root .cv-draft{padding:16px;background:var(--subtle);gap:16px;margin-bottom:20px;border-radius:10px}
 .app-root .cv-draft strong{font-size:14px}
 .app-root .cv-draft p{font-size:13px}
-.app-root .cv-studio .editor{min-width:0;border:1px solid var(--border);border-radius:10px;background:var(--paper);padding:16px;scrollbar-width:thin;scrollbar-color:var(--strong-border) transparent}
-.app-root .cv-studio .cv-main-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;background:var(--subtle);border:1px solid var(--border);border-radius:9px;margin:0 0 16px}
+.app-root .cv-studio .editor{min-width:0;border:1px solid var(--border);border-radius:10px;background:var(--paper);padding:20px;scrollbar-width:thin;scrollbar-color:var(--strong-border) transparent}
+.app-root .cv-studio .cv-main-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:2px;padding:2px;background:var(--subtle);border:1px solid var(--border);border-radius:8px;margin:0 0 16px;height:36px;min-width:0}
+.app-root .cv-studio .cv-main-tabs button{min-width:0;min-height:0;height:30px;padding:0 2px;border-radius:6px;white-space:nowrap;line-height:1;font-size:clamp(10px,1.5vw,12px);letter-spacing:-.025em}
+.app-root .cv-studio .editor>.field,.app-root .cv-studio .editor .cv-fields>.field{margin:0}
+.app-root .cv-studio .editor>.field+.field{margin-top:16px}
+.app-root .cv-studio .editor .cv-fields{gap:16px 12px;margin:16px 0}
 .app-root .cv-tabs button{min-height:36px;padding:6px 10px;font-size:12px;border:1px solid transparent;background:transparent;color:var(--muted);box-shadow:none}
 .app-root .cv-tabs button[aria-current],.app-root .cv-tabs button[aria-pressed=true],.app-root .cv-tabs button[aria-selected=true]{background:var(--paper);border-color:var(--strong-border);color:var(--ink);box-shadow:var(--shadow)}
 .app-root .cv-content-tabs{margin:0 0 16px;padding-bottom:8px;gap:4px}
@@ -198,7 +225,7 @@ body{font:400 14px/1.55 var(--body);background:#f8fafc;-webkit-font-smoothing:an
 @media screen and (min-width:1150px){
 .app-root .cv-studio .cv-grid{grid-template-columns:440px minmax(0,1fr);gap:24px;align-items:start}
 .app-root .cv-studio .editor{max-height:clamp(440px,calc(100vh - 120px),920px);overflow-y:auto;overscroll-behavior:contain}
-.app-root .cv-studio .cv-main-tabs{position:sticky;top:-16px;z-index:2;box-shadow:0 2px 5px var(--paper)}
+.app-root .cv-studio .cv-main-tabs{position:sticky;top:-20px;z-index:2;box-shadow:0 2px 5px var(--paper)}
 }
 @media screen and (max-width:1149px){
 .app-root .top-navigation{gap:2px}
@@ -240,11 +267,12 @@ body{font:400 14px/1.55 var(--body);background:#f8fafc;-webkit-font-smoothing:an
 .app-root .section-head{align-items:flex-start;gap:12px;margin-bottom:16px}
 .app-root .section-head h2{font-size:22px!important}
 .app-root .section-head>button{flex:1 1 100%}
-.app-root .repo-language-filter{flex:1 1 100%}
-.app-root .repo-toolbar>button{flex:1 1 auto}
-.app-root .repo-view-toolbar{margin:12px 0}
-.app-root .repo-view-switch{width:100%}
-.app-root .repo-view-switch button{flex:1;font-size:12px;min-height:40px}
+.app-root .repo-filter-row .search-field,.app-root .repo-filter-row .repo-language-filter{flex:1 1 100%;width:100%;min-width:0}
+.app-root .repo-filter-row .repo-view-switch{flex:1 1 100%;width:100%}
+.app-root .repo-filter-row .repo-view-switch button{flex:1;min-width:0;font-size:12px;height:32px;min-height:32px;padding-inline:4px}
+.app-root .repo-selection-actions{width:100%}
+.app-root .repo-selection-actions button{font-size:12px;padding-inline:8px}
+.app-root .repo-view-toolbar{margin:0}
 .app-root .repo,.app-root .repo-view-list .repo{padding:12px;gap:12px}
 .app-root .repo-view-grid{grid-template-columns:minmax(0,1fr)}
 .app-root .technical-toolbar{grid-template-columns:minmax(0,1fr);padding:12px}
@@ -253,7 +281,8 @@ body{font:400 14px/1.55 var(--body);background:#f8fafc;-webkit-font-smoothing:an
 .app-root .evidence-pillar strong{font-size:24px}
 .app-root .evidence-dossier,.app-root .practice-card,.app-root .job-input-card,.app-root .job-ranked,.app-root .match-grid article{padding:14px}
 .app-root .job-result-header{padding:14px}
-.app-root .cv-studio .editor{padding:12px}
+.app-root .cv-studio .editor{padding:20px}
+.app-root .cv-studio .cv-main-tabs button{font-size:10px;padding-inline:0}
 .app-root .cv-studio .cv-fields{grid-template-columns:1fr}
 .app-root .cv-studio .cv-templates{grid-template-columns:repeat(2,minmax(0,1fr))}
 .app-root .cv-studio .cv-template{min-height:132px;padding:10px}
