@@ -43,7 +43,7 @@ test("Fluxo completo: importar, agrupar, analisar, comparar e exportar",async({p
  await expect(page.locator(".match-grid article").last()).toContainText("Docker");
  await page.getByRole("navigation",{name:"Etapas do DevProof"}).getByRole("button",{name:"Currículo",exact:true}).click();
  await page.getByLabel("Nome",{exact:true}).fill("Nome revisado");
- await page.getByRole("navigation",{name:"Seções do currículo"}).getByRole("button",{name:"Projetos",exact:true}).click();
+ await page.getByRole("navigation",{name:"Conteúdo do currículo"}).getByRole("button",{name:"Projetos",exact:true}).click();
  await page.getByRole("textbox",{name:"Descrição de bevans",exact:true}).fill("Descrição revisada pelo candidato.");
  await expect(page.locator("#print-resume")).toContainText("Descrição revisada pelo candidato.");
  await page.getByRole("button",{name:"Sugerir evidências técnicas"}).click();
@@ -51,8 +51,8 @@ test("Fluxo completo: importar, agrupar, analisar, comparar e exportar",async({p
  await page.getByRole("button",{name:"Preparar rascunho"}).click();
  await expect(page.locator("#print-resume")).toContainText("Perfil com projetos de software disponíveis no GitHub");
  await expect(page.locator("#print-resume")).toContainText("Descrição revisada pelo candidato.");
- await page.getByRole("navigation",{name:"Seções do currículo"}).getByRole("button",{name:"Modelo",exact:true}).click();
- await page.getByRole("button",{name:/Contemporâneo/}).click();
+ await page.getByRole("navigation",{name:"Seções do currículo"}).getByRole("button",{name:"Design & Layout",exact:true}).click();
+ await page.getByRole("button",{name:/Engenharia Moderna/}).click();
  await expect(page.locator("#print-resume")).toHaveClass(/template-modern/);
  for(const width of [320,390,768,1440]){await page.setViewportSize({width,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);}
  await page.setViewportSize({width:1280,height:900});
@@ -98,9 +98,9 @@ test("Preferência de tema persiste e nova sessão protege as edições",async({
 
 test("Editor permite organizar projetos, competências e formação",async({page})=>{
  await page.route("**/api/profile?*",route=>route.fulfill({json:profile}));await page.goto("/");await page.getByLabel("Perfil público do GitHub").fill("example");await page.getByRole("button",{name:"Importar projetos"}).click();await page.getByRole("navigation",{name:"Etapas do DevProof"}).getByRole("button",{name:"Currículo",exact:true}).click();
- const nav=page.getByRole("navigation",{name:"Seções do currículo"});await nav.getByRole("button",{name:"Projetos",exact:true}).click();await page.getByRole("button",{name:"Subir bevans-backend"}).click();await expect(page.locator("#print-resume .resume-project").first()).toContainText("Bevans Backend");await page.getByRole("checkbox",{name:"Bevans Webapp"}).uncheck();await expect(page.locator("#print-resume .resume-project")).toHaveCount(1);
- await nav.getByRole("button",{name:"Competências"}).click();await page.getByLabel("Outras competências (separadas por vírgulas)").fill("SQL, Git");await expect(page.locator("#print-resume")).toContainText("SQL");await page.getByRole("checkbox",{name:"SQL",exact:true}).uncheck();await expect(page.locator("#print-resume")).not.toContainText("SQL");
- await nav.getByRole("button",{name:"Trajetória"}).click();await page.getByRole("button",{name:"+ Adicionar formação"}).click();await page.getByLabel("Curso",{exact:true}).fill("ADS");await page.getByLabel("Instituição",{exact:true}).fill("Faculdade de teste");await expect(page.locator("#print-resume")).toContainText("ADS | Faculdade de teste");
+ const nav=page.getByRole("navigation",{name:"Seções do currículo"});await page.getByRole("navigation",{name:"Conteúdo do currículo"}).getByRole("button",{name:"Projetos",exact:true}).click();await page.getByRole("button",{name:"Subir bevans-backend"}).click();await expect(page.locator("#print-resume .resume-project").first()).toContainText("Bevans Backend");await page.getByRole("checkbox",{name:"Bevans Webapp"}).uncheck();await expect(page.locator("#print-resume .resume-project")).toHaveCount(1);
+ await nav.getByRole("button",{name:"Tecnologias"}).click();const search=page.getByRole("combobox",{name:"Buscar tecnologias"});await search.fill("SQL");await search.press("Enter");await expect(page.locator("#print-resume [data-cv-section=skills]")).toContainText("SQL");await page.getByRole("button",{name:"Remover SQL",exact:true}).click();await expect(page.locator("#print-resume [data-cv-section=skills]")).not.toContainText("SQL");
+ await nav.getByRole("button",{name:"Conteúdo",exact:true}).click();await page.getByRole("navigation",{name:"Conteúdo do currículo"}).getByRole("button",{name:"Trajetória"}).click();await page.getByRole("button",{name:"+ Adicionar formação"}).click();await page.getByLabel("Curso",{exact:true}).fill("ADS");await page.getByLabel("Instituição",{exact:true}).fill("Faculdade de teste");await expect(page.locator("#print-resume")).toContainText("ADS | Faculdade de teste");
 });
 
 test("Personalização da foto, aparência e seções do currículo",async({page})=>{
@@ -110,29 +110,28 @@ test("Personalização da foto, aparência e seções do currículo",async({page
  await page.route("**/api/profile?*",r=>r.fulfill({json:{...profile,profile:{...profile.profile,avatar}}}));
  await page.goto("/");await page.getByLabel("Perfil público do GitHub").fill("example");await page.getByRole("button",{name:"Importar projetos"}).click();await page.getByRole("navigation",{name:"Etapas do DevProof"}).getByRole("button",{name:"Currículo",exact:true}).click();
  const cv=page.locator("#print-resume");await expect(cv.getByRole("img",{name:"Foto de perfil"})).toHaveAttribute("src",avatar);
- await page.getByRole("navigation",{name:"Seções do currículo"}).getByRole("button",{name:"Modelo",exact:true}).click();await page.getByLabel("Exibir foto no currículo").uncheck();await expect(cv.locator(".cv-avatar")).toHaveCount(0);await page.getByRole("button",{name:"Usar foto do GitHub"}).click();await expect(cv.locator(".cv-avatar")).toHaveCount(1);
+ await page.getByRole("navigation",{name:"Seções do currículo"}).getByRole("button",{name:"Design & Layout",exact:true}).click();await page.locator("summary").filter({hasText:"Foto de perfil"}).click();await page.getByLabel("Exibir foto no currículo").uncheck();await expect(cv.locator(".cv-avatar")).toHaveCount(0);await page.getByRole("button",{name:"Usar foto do GitHub"}).click();await expect(cv.locator(".cv-avatar")).toHaveCount(1);
  const localPng=await page.evaluate(()=>{const canvas=document.createElement("canvas");canvas.width=40;canvas.height=60;const ctx=canvas.getContext("2d");ctx.fillStyle="#285674";ctx.fillRect(0,0,40,60);return canvas.toDataURL("image/png").split(",")[1];});
  await page.getByLabel("Enviar foto do currículo").setInputFiles({name:"foto.png",mimeType:"image/png",buffer:Buffer.from(localPng,"base64")});
  await expect(cv.locator(".cv-avatar")).toHaveAttribute("src",/^data:image\/jpeg;base64,/);
  await page.getByRole("button",{name:"Usar foto do GitHub"}).click();
  await expect(cv.locator(".cv-avatar")).toHaveAttribute("src",avatar);
  await page.getByLabel("Formato da foto").selectOption("square");await expect(cv.locator(".cv-avatar")).toHaveClass(/shape-square/);
- await page.getByLabel("Papel",{exact:true}).selectOption("Letter");await expect(page.locator(".preview-label")).toContainText("Letter");
+ await page.locator("summary").filter({hasText:"Página e composição"}).click();await page.getByLabel("Papel",{exact:true}).selectOption("Letter");await expect(page.locator(".preview-label")).toContainText("Letter");
  await page.getByLabel("Layout",{exact:true}).selectOption("columns");await expect(cv).toHaveAttribute("data-layout","columns");await page.getByLabel("Família tipográfica").selectOption("serif");await expect(cv).toHaveCSS("font-family",/Georgia/);
- await page.getByLabel("Título da seção projects").fill("Portfólio técnico");await expect(cv.getByRole("heading",{name:"Portfólio técnico"})).toBeVisible();await page.getByRole("checkbox",{name:"Portfólio técnico",exact:true}).uncheck();await expect(cv.getByRole("heading",{name:"Portfólio técnico"})).toHaveCount(0);
- await page.locator("summary").filter({hasText:"Seções personalizadas"}).click();await page.getByRole("button",{name:"+ Adicionar seção personalizada"}).click();await page.getByLabel("Título da seção personalizada").fill("Voluntariado");await page.getByLabel("Conteúdo",{exact:true}).fill("Ação comunitária");await expect(cv).toContainText("Ação comunitária");
+ await page.locator("summary").filter({hasText:"Seções e conteúdo"}).click();await page.getByLabel("Título da seção projects").fill("Portfólio técnico");await expect(cv.getByRole("heading",{name:"Portfólio técnico"})).toBeVisible();await page.getByRole("checkbox",{name:"Portfólio técnico",exact:true}).uncheck();await expect(cv.getByRole("heading",{name:"Portfólio técnico"})).toHaveCount(0);
+ await page.locator("summary").filter({hasText:"Seções personalizadas"}).click();await page.getByRole("button",{name:"+ Adicionar seção personalizada"}).click();await page.getByLabel("Título da seção personalizada").fill("Voluntariado");await page.getByRole("textbox",{name:"Conteúdo",exact:true}).fill("Ação comunitária");await expect(cv).toContainText("Ação comunitária");
  await page.getByRole("button",{name:"Aplicar estilo simples para ATS"}).click();await expect(cv).toHaveAttribute("data-layout","single");await expect(cv.locator(".cv-avatar")).toHaveCount(0);
  await page.emulateMedia({media:"print"});await expect(cv).toBeVisible();const pdf=await page.pdf({preferCSSPageSize:true});expect(pdf.subarray(0,5).toString()).toBe("%PDF-");
 });
 
-test("Demonstração sem API, salvamento explícito e recuperação",async({page})=>{
+test("Demonstração sem API, salvamento automático e recuperação",async({page})=>{
  let calls=0;await page.route("**/api/**",r=>{calls++;return r.abort();});
  await page.goto("/");await page.getByRole("button",{name:"Experimentar sem GitHub"}).click();
  await expect(page.locator("#print-resume")).toContainText("Alex Exemplo");await expect(page.getByText("DEMONSTRAÇÃO FICTÍCIA")).toBeVisible();
- await page.getByLabel("Nome",{exact:true}).fill("Pessoa revisada");await page.getByRole("button",{name:"Salvar neste navegador"}).click();await expect(page.locator(".save-status")).toContainText("Projeto salvo");
+ await page.getByLabel("Nome",{exact:true}).fill("Pessoa revisada");await expect(page.locator(".cv-metrics")).toContainText("Salvo automaticamente");await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem("devproof:resume-draft:v1:demo")||"{}").resume?.name)).toBe("Pessoa revisada");
  const download=page.waitForEvent("download");await page.getByRole("button",{name:"Baixar backup"}).click();expect((await download).suggestedFilename()).toBe("devproof-projeto.json");
- await page.reload();await page.getByRole("button",{name:"Recuperar projeto salvo"}).click();await expect(page.locator("#print-resume")).toContainText("Pessoa revisada");
- page.once("dialog",d=>d.accept());await page.getByRole("button",{name:"Excluir salvo"}).click();await expect(page.locator(".save-status")).toContainText("excluído");expect(calls).toBe(0);
+ await page.reload();await page.getByRole("button",{name:"Experimentar sem GitHub"}).click();await page.getByRole("button",{name:"Recuperar rascunho local"}).click();await expect(page.locator("#print-resume")).toContainText("Pessoa revisada");expect(calls).toBe(0);
 });
 
 test("Regressão #15: currículo longo permanece dentro do papel e antes do rodapé",async({page})=>{
@@ -142,10 +141,47 @@ test("Regressão #15: currículo longo permanece dentro do papel e antes do roda
  await page.getByRole("navigation",{name:"Etapas do DevProof"}).getByRole("button",{name:"Currículo",exact:true}).click();
  const cv=page.locator("#print-resume");await expect(cv.locator(".resume-project")).toHaveCount(6);
  async function check(){const bounds=await page.evaluate(()=>{const paper=document.querySelector("#print-resume"),content=paper.querySelector(".cv-document-body"),footer=document.querySelector("footer.footer"),panel=document.querySelector(".resume-panel");return {paper:paper.getBoundingClientRect().bottom,content:content.getBoundingClientRect().bottom,footer:footer.getBoundingClientRect().top,panel:panel.getBoundingClientRect().bottom,overflow:paper.scrollHeight-paper.clientHeight};});expect(bounds.content).toBeLessThanOrEqual(bounds.paper+1);expect(bounds.paper).toBeLessThanOrEqual(bounds.panel+1);expect(bounds.panel).toBeLessThanOrEqual(bounds.footer+1);expect(bounds.overflow).toBeLessThanOrEqual(1);}
- for(const width of [1440,1024,390]){await page.setViewportSize({width,height:900});await check();}
- await page.getByRole("navigation",{name:"Seções do currículo"}).getByRole("button",{name:"Modelo",exact:true}).click();
- await page.getByLabel("Papel",{exact:true}).selectOption("Letter");
+ for(const width of [1440,1024,390]){await page.setViewportSize({width,height:900});if(width===1024)await page.getByRole("button",{name:"Visualizar Folha",exact:true}).click();await expect(cv).toBeVisible();await expect(async()=>{await check();}).toPass();}
+ await page.setViewportSize({width:1440,height:900});
+ await page.getByRole("navigation",{name:"Seções do currículo"}).getByRole("button",{name:"Design & Layout",exact:true}).click();
+ await page.locator("summary").filter({hasText:"Página e composição"}).click();await page.getByLabel("Papel",{exact:true}).selectOption("Letter");
  await page.setViewportSize({width:1440,height:900});await check();
  await page.getByLabel("Layout",{exact:true}).selectOption("columns");await check();
  await page.emulateMedia({media:"print"});const pdf=await page.pdf({preferCSSPageSize:true});expect(pdf.subarray(0,5).toString()).toBe("%PDF-");
+});
+
+test("Busca, teclado, categorias, prioridade, stack principal e personalização",async({page})=>{
+ await page.setViewportSize({width:1366,height:768});await page.goto("/");await page.getByRole("button",{name:"Experimentar sem GitHub"}).click();
+ const nav=page.getByRole("navigation",{name:"Seções do currículo"}),cv=page.locator("#print-resume"),skills=cv.locator("[data-cv-section=skills]");
+ await nav.getByRole("button",{name:"Tecnologias",exact:true}).click();
+ const search=page.getByRole("combobox",{name:"Buscar tecnologias"});
+ await page.getByRole("button",{name:"Front-end",exact:true}).click();await search.fill("React");await expect(page.getByRole("option",{name:"+ React",exact:true})).toBeVisible();await search.press("Enter");
+ await page.getByRole("button",{name:"Todas",exact:true}).click();
+ for(const name of ["Docker","PostgreSQL","Rust","Tecnologia Exemplo","Kubernetes"]){await search.fill(name);await search.press("Enter");}
+ await search.fill("React");await search.press("ArrowDown");await search.press("Escape");await expect(search).toHaveValue("");
+ await page.getByRole("button",{name:"Subir Docker",exact:true}).click();
+ for(const name of ["Docker","React","PostgreSQL","Rust","Tecnologia Exemplo"]){await page.getByRole("button",{name:"Marcar "+name+" como tecnologia principal",exact:true}).click();}
+ await expect(page.getByRole("button",{name:"Marcar Kubernetes como tecnologia principal",exact:true})).toBeDisabled();
+ await expect(skills.locator("strong")).toContainText("Docker · React · PostgreSQL · Rust · Tecnologia Exemplo");
+ await nav.getByRole("button",{name:"Design & Layout",exact:true}).click();await page.getByRole("button",{name:/Executivo Minimalista/}).click();await expect(cv).toHaveClass(/template-compact/);
+ await page.getByRole("button",{name:/Clássico ATS-Friendly/}).click();await expect(cv).toHaveAttribute("data-layout","single");
+ await page.getByLabel("Densidade da folha").selectOption("detailed");await expect.poll(async()=>parseFloat(await cv.evaluate(el=>getComputedStyle(el).fontSize))).toBeCloseTo(11*96/72,1);
+ await page.getByLabel("Idioma do currículo").selectOption("en");await expect(cv).toHaveAttribute("lang","en");await expect(skills.getByRole("heading",{name:"Technical skills"})).toBeVisible();await expect(skills.locator("strong")).toContainText("Core stack:");
+ await page.getByLabel("Densidade da folha").selectOption("compact");const screenSize=await cv.evaluate(el=>getComputedStyle(el).fontSize);
+ await expect(cv.locator(".cv-page-guide")).toBeVisible();await page.emulateMedia({media:"print"});await expect(cv).toHaveCSS("font-size",screenSize);await expect(cv.locator(".cv-page-guide")).toBeHidden();await expect(cv.locator(".resume-project").first()).toHaveCSS("break-inside","avoid");const pdf=await page.pdf({preferCSSPageSize:true});expect(pdf.subarray(0,5).toString()).toBe("%PDF-");
+});
+
+test("Backup JSON do currículo e alternância mobile",async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto("/");await page.getByRole("button",{name:"Experimentar sem GitHub"}).click();
+ const nav=page.getByRole("navigation",{name:"Seções do currículo"}),cv=page.locator("#print-resume");
+ await expect(cv).toBeHidden();await page.getByLabel("Nome",{exact:true}).fill("Perfil para backup");
+ await expect(page.locator(".cv-metrics")).toContainText("Salvo automaticamente");
+ await nav.getByRole("button",{name:"Dados & Backup",exact:true}).click();
+ const pending=page.waitForEvent("download");await page.getByRole("button",{name:"Exportar currículo em JSON",exact:true}).click();const download=await pending;expect(download.suggestedFilename()).toBe("devproof-curriculo.json");const file=await download.path();
+ await nav.getByRole("button",{name:"Conteúdo",exact:true}).click();await page.getByLabel("Nome",{exact:true}).fill("Nome alterado");
+ await nav.getByRole("button",{name:"Dados & Backup",exact:true}).click();page.once("dialog",d=>d.accept());await page.locator('input[aria-label="Importar currículo em JSON"]').setInputFiles(file);
+ await expect(page.locator(".cv-metrics")).toContainText(/Backup importado|Salvo automaticamente/);
+ await page.getByRole("button",{name:"Visualizar Folha",exact:true}).click();await expect(cv).toBeVisible();await expect(cv).toContainText("Perfil para backup");await expect(page.locator(".editor")).toBeHidden();
+ await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+ await page.getByRole("button",{name:"Editar",exact:true}).click();await expect(cv).toBeHidden();await expect(nav).toBeVisible();
 });
