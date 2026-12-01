@@ -1,0 +1,275 @@
+/* Design system da aplicação. O documento imprimível tem regras próprias.
+   Escala de 4/8px, superfícies neutras e tipografia Inter / JetBrains Mono. */
+:root{--title:var(--font-body),Arial,sans-serif;--body:var(--font-body),Arial,sans-serif;--mono:var(--font-mono),ui-monospace,monospace}
+@media screen{
+body{font:400 14px/1.55 var(--body);background:#f8fafc;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.app-root{--bg:#f8fafc;--paper:#fff;--subtle:#f1f5f9;--ink:#0f172a;--muted:#475569;--meta:#64748b;--border:#e2e8f0;--strong-border:#cbd5e1;--divider:#f1f5f9;--accent:#0f172a;--accent-hover:#334155;--accent-bg:#f1f5f9;--accent-text:#0f172a;--error:#991b1b;--error-bg:#fef2f2;--shadow:0 1px 2px rgba(15,23,42,.04);--ring:0 0 0 3px rgba(15,23,42,.08);--radius:8px;--gap:24px;--action-text:#fff;color:var(--ink)}
+.app-root[data-theme=dark]{--bg:#090e19;--paper:#111827;--subtle:#1b2535;--ink:#f1f5f9;--muted:#cbd5e1;--meta:#a5b4c6;--border:#263449;--strong-border:#475569;--divider:#253044;--accent:#e2e8f0;--accent-hover:#cbd5e1;--accent-bg:#233044;--accent-text:#f1f5f9;--error:#fca5a5;--error-bg:#321c24;--shadow:0 1px 2px #0003;--ring:0 0 0 3px #cbd5e125;--action-text:#0f172a}
+.app-root .shell{width:min(100% - 48px,1280px);max-width:1280px;margin-inline:auto}
+.app-root h2:not(#print-resume *){font-size:22px;line-height:1.35;font-weight:650;letter-spacing:-.035em}
+.app-root h3:not(#print-resume *){font-size:16px;line-height:1.45;font-weight:600;letter-spacing:-.02em}
+.app-root h4:not(#print-resume *){font-size:14px;line-height:1.45;font-weight:600}
+.app-root small:not(#print-resume *){font-size:12px;color:var(--meta);line-height:1.5}
+.app-root .eyebrow:not(#print-resume *),.preview-kicker{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--meta);line-height:1.4;margin-bottom:6px}
+.app-root a:not(#print-resume *){color:var(--ink);text-decoration:none;text-underline-offset:3px}
+.app-root a:not(#print-resume *):hover{text-decoration:underline}
+.app-root button{min-height:36px;padding:7px 14px;border-radius:8px;font:500 13px/1.45 var(--body);background:var(--paper);border:1px solid var(--strong-border);box-shadow:var(--shadow);color:var(--ink);gap:6px;transition:background .12s,border-color .12s,box-shadow .12s}
+.app-root button:hover{background:var(--subtle);border-color:var(--strong-border)}
+.app-root button:disabled{opacity:.48}
+.app-root button.primary{background:var(--accent);border-color:var(--accent);color:var(--action-text);font-weight:600}
+.app-root button.primary:hover:not(:disabled){background:var(--accent-hover);border-color:var(--accent-hover)}
+.app-root button.quiet{border-color:transparent;box-shadow:none;background:transparent;color:var(--muted)}
+.app-root button.quiet:hover,.app-root button.quiet[aria-pressed=true]{background:var(--subtle);border-color:var(--border);color:var(--ink)}
+.app-root :is(input:not([type=checkbox]):not([type=range]):not([type=color]),textarea,select){border:1px solid var(--strong-border);border-radius:8px;background:var(--paper);color:var(--ink);font:400 14px/1.5 var(--body);padding:8px 12px;min-width:0;max-width:100%}
+.app-root input:not([type=checkbox]):not([type=range]):not([type=color]),.app-root select{min-height:40px}
+.app-root input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent)}
+.app-root :is(button,input,select,textarea,a,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px;box-shadow:var(--ring)}
+.app-root .field,.app-root .repo-side label,.app-root .repo-language-filter{font:500 13px/1.5 var(--body);color:var(--ink)}
+.app-root .field :is(input,select,textarea){margin-top:6px}
+.app-root .field{margin:12px 0}
+.app-root .tag,.app-root .skill-tags span,.app-root .version{display:inline-flex;align-items:center;min-height:24px;padding:2px 8px;border:1px solid var(--border);background:var(--subtle);color:var(--muted);border-radius:6px;font:500 12px/1.4 var(--body);overflow-wrap:anywhere;max-width:100%;white-space:normal}
+.app-root .skill-tags span,.app-root .repo-technical dd,.app-root .counts strong,.app-root .evidence-pillar strong,.app-root .cv-range output,.app-root .preview-evidence div>span,.app-root .commit-links a,.app-root .progress-label,.app-root .selection-summary strong,.app-root .practice-progress span{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.app-root .skill-tags span{font-size:11px}
+.app-root .skill-tags.missing span{color:var(--error);background:var(--error-bg)}
+.app-root .top{background:var(--paper);border-bottom:1px solid var(--border)}
+.app-root .top-inner{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:24px;min-height:60px;padding:0}
+.app-root .top-workspace .top-inner{grid-template-columns:auto minmax(0,1fr) auto}
+.app-root .brand{display:flex;gap:9px;font:700 19px/1 var(--body);letter-spacing:-.055em;white-space:nowrap}
+.app-root .brand svg{width:30px;height:30px}
+.app-root .top-right{justify-self:end;gap:12px;white-space:nowrap}
+.app-root .top-right>a{font-size:13px;color:var(--muted)}
+.app-root .top .icon-button{min-height:36px;width:36px;padding:0}
+.app-root .top-navigation{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;height:60px}
+.app-root .top-navigation button{position:relative;flex:0 1 auto;min-width:0;width:auto;min-height:40px;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border:1px solid transparent;box-shadow:none;background:transparent;color:var(--muted);border-radius:8px;text-align:center;white-space:nowrap}
+.app-root .top-navigation button[aria-current]{background:var(--subtle);border-color:var(--border);color:var(--ink)}
+.app-root .top-navigation button[aria-current]::after{content:"";height:2px;position:absolute;left:14px;right:14px;bottom:-11px;background:var(--accent);border-radius:2px 2px 0 0}
+.app-root .top-navigation button:hover{background:var(--subtle)}
+.app-root .top-navigation .step-text{display:block;flex:initial}
+.app-root .top-navigation .step-text strong{font-size:13px;font-weight:550}
+.app-root .app-shell{display:grid;align-content:start;gap:20px;padding:24px 0 48px}
+.app-root .app-shell>.notice,.app-root .app-shell>.save-status,.app-root .app-shell>.error,.app-root .app-shell>.live{margin:0}
+.app-root .profile{display:grid;grid-template-columns:48px minmax(0,1fr) auto auto;align-items:center;gap:16px;padding:16px 20px;margin:0;background:var(--paper);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow)}
+.app-root .profile-initial{width:48px;height:48px;border-radius:10px;background:var(--subtle);color:var(--ink);font-size:16px}
+.app-root .profile-avatar img{width:48px;height:48px}
+.app-root .profile h2{font-size:18px!important;line-height:1.35}
+.app-root .profile .eyebrow{font-size:10px;margin-bottom:4px}
+.app-root .profile p:not(.eyebrow){font-size:13px;max-width:70ch;margin-top:3px}
+.app-root .profile a{font-size:12px;color:var(--meta)}
+.app-root .counts{display:grid;grid-template-columns:repeat(3,minmax(66px,auto));gap:0;margin:0}
+.app-root .counts>div{padding:0 18px;border-left:1px solid var(--border);min-width:0}
+.app-root .counts strong{font-size:20px;font-weight:600;line-height:1.2}
+.app-root .counts small{font-size:11px;margin-top:4px}
+.app-root .reset-button{margin:0}
+.app-root .session-tools{margin:0;gap:8px;padding:12px 16px;border-radius:10px;box-shadow:var(--shadow)}
+.app-root .session-tools strong{font-size:13px;font-weight:600}
+.app-root .session-tools small{font-size:12px}
+.app-root .workbench{display:block;min-width:0}
+.app-root .workspace-content{width:100%;min-width:0}
+.app-root .panel{padding:24px;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);background:var(--paper)}
+.app-root .section-head{gap:16px;margin-bottom:24px;align-items:center}
+.app-root .section-head p:not(.eyebrow){font-size:14px;margin-top:6px;max-width:75ch}
+.app-root .toolbar{gap:8px;margin:16px 0}
+.app-root .search-field{height:40px;border-radius:8px;gap:8px}
+.app-root .search-field input{border:0!important;min-height:36px;padding:4px 0!important;box-shadow:none}
+.app-root .search-field:focus-within{box-shadow:var(--ring);border-color:var(--accent)}
+.app-root .repo-toolbar{align-items:flex-end}
+.app-root .repo-language-filter{flex:0 1 200px;gap:6px}
+.app-root .repo-view-toolbar{gap:12px;margin:16px 0}
+.app-root .repo-view-switch{padding:3px;gap:4px;border-radius:8px}
+.app-root .repo-view-switch button{min-height:32px;padding:4px 10px;background:transparent;border-color:transparent;box-shadow:none}
+.app-root .repo-view-switch button[aria-pressed=true]{background:var(--paper);border-color:var(--border);box-shadow:var(--shadow)}
+.app-root .selection-summary{font-size:13px;padding:10px 0;gap:12px}
+.app-root .repo-list{gap:12px}
+.app-root .repo{border-radius:10px;padding:16px;gap:16px;box-shadow:var(--shadow)}
+.app-root .repo.selected{box-shadow:inset 2px 0 var(--accent),var(--shadow);border-color:var(--strong-border)}
+.app-root .repo-view-list .repo{padding:12px 16px;gap:16px}
+.app-root .repo-check strong{font-size:14px;font-weight:600}
+.app-root .repo-main p{font-size:13px;margin:6px 0}
+.app-root .repo-side input{min-height:36px!important}
+.app-root .repo-technical{padding:12px;background:var(--subtle);border-radius:8px;gap:12px}
+.app-root .repo-technical dt{font-size:12px;color:var(--meta)}
+.app-root .repo-technical dd{font-size:12px}
+.app-root .notice{border:1px solid var(--border);border-radius:8px;background:var(--subtle);padding:12px 14px;font-size:13px;margin:16px 0}
+.app-root .empty{padding:40px 20px;border:1px dashed var(--strong-border);background:var(--bg);border-radius:10px}
+.app-root .bottom-actions{gap:12px;padding-top:16px;margin-top:24px}
+.app-root .footer{padding:20px 0 24px;font-size:12px;color:var(--meta)}
+/* Landing: mesma linguagem visual, sem uma paleta de marketing paralela. */
+.app-root .landing-shell{max-width:1100px}
+.app-root .hero{padding:clamp(48px,7vw,96px) 0;gap:64px;grid-template-columns:minmax(0,1fr) minmax(0,.82fr)}
+.app-root .hero h1{font-size:clamp(38px,5vw,66px);line-height:1.04;font-weight:650;letter-spacing:-.065em}
+.app-root .hero h1 em{color:var(--muted);font-weight:550}
+.app-root .hero .lead{font-size:16px;line-height:1.7;margin:20px 0 28px}
+.app-root .input-row{padding:4px 4px 4px 12px;border-radius:10px;gap:8px}
+.app-root .input-row input{border:0!important;padding:8px 0;flex:1;min-width:0}
+.app-root .input-row .primary{min-height:40px}
+.app-root .hero-preview{border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.06)}
+.app-root .preview-content{padding:24px}
+.app-root .preview-top{padding:12px 16px}
+.app-root .preview-document,.app-root .preview-evidence{border:1px solid var(--border);border-radius:8px;background:var(--subtle)}
+.app-root .preview-document{padding:12px}
+.app-root .benefits{gap:24px;padding-bottom:48px}
+.app-root .benefits article{padding:20px 0}
+.app-root .benefits h2{font-size:16px!important;margin:6px 0}
+.app-root .benefits p{font-size:14px}
+/* Painéis técnicos e prática de entrevista. */
+.app-root .technical-toolbar{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;padding:16px;margin:20px 0;background:var(--bg);border-radius:10px}
+.app-root .technical-toolbar .field{margin:0}
+.app-root .technical-toolbar .cv-checkbox{min-height:40px;font-size:13px}
+.app-root .evidence-overview{gap:12px}
+.app-root .evidence-pillar{padding:20px;min-height:112px;gap:8px;align-items:flex-start;justify-content:flex-start;border-color:var(--border);background:var(--paper);text-align:left}
+.app-root .evidence-pillar[aria-pressed=true]{border-color:var(--accent);background:var(--subtle)}
+.app-root .evidence-pillar span{font-size:13px;font-weight:500;color:var(--muted)}
+.app-root .evidence-pillar strong{font-size:28px;font-weight:600;letter-spacing:-.05em}
+.app-root .evidence-caption{font-size:12px;margin:12px 0;color:var(--meta)}
+.app-root .evidence-dossier,.app-root .practice-card,.app-root .job-input-card,.app-root .job-ranked,.app-root .match-grid article{padding:20px;border-radius:10px;border:1px solid var(--border);box-shadow:var(--shadow);background:var(--paper)}
+.app-root .evidence-dossier{margin:16px 0}
+.app-root .evidence-dossier .section-head{margin-bottom:12px}
+.app-root .evidence-repository{border-top:1px solid var(--divider);padding-top:16px;margin-top:16px}
+.app-root .evidence-category{border:1px solid var(--border);padding:8px 12px;margin:8px 0;border-radius:8px}
+.app-root .evidence-category summary{font-size:13px;padding:8px 0}
+.app-root .evidence-list{margin:4px 0}
+.app-root .evidence-list li{padding:12px 0;border-color:var(--divider);gap:12px}
+.app-root .evidence-list strong{font-size:14px}
+.app-root .evidence-list p{font-size:13px}
+.app-root .evidence-used,.app-root .practice-done{font-size:12px;color:var(--accent-text);font-weight:500}
+.app-root .job-result-header{background:var(--subtle);border:1px solid var(--border);padding:20px;gap:20px;margin:20px 0}
+.app-root .job-presets{gap:8px;margin:16px 0}
+.app-root .job-ranked-row,.app-root .job-skill{border-color:var(--divider)}
+.app-root .job-source{padding:12px;background:var(--bg);border-radius:8px}
+.app-root .job-interview{margin-top:24px;padding-top:24px;border-top:1px solid var(--border)}
+.app-root .job-interview .subheading{margin:0}
+.app-root .practice-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.app-root .practice-card{display:flex;flex-direction:column;align-items:stretch;gap:12px;align-self:start}
+.app-root .practice-card h3{font-size:16px!important;font-weight:600;line-height:1.55;margin:0}
+.app-root .practice-meta{gap:8px}
+.app-root .practice-context{padding:12px 14px;margin:0;background:var(--bg);border:1px solid var(--border);border-radius:8px;font-size:13px}
+.app-root .practice-outline{background:var(--subtle);padding:16px;margin:0;border:1px solid var(--border);font-size:13px}
+.app-root .practice-reveal{align-self:flex-start}
+.app-root .practice-card .field{margin:0}
+.app-root .practice-card textarea{min-height:100px;line-height:1.6}
+.app-root .practice-card>button:last-child{align-self:flex-end}
+.app-root .practice-progress{gap:12px;padding:12px 0;margin:0 0 16px}
+.app-root progress{height:6px;border:0;border-radius:999px;overflow:hidden;accent-color:var(--accent);background:var(--border)}
+.app-root progress::-webkit-progress-bar{background:var(--border);border-radius:999px}
+.app-root progress::-webkit-progress-value{background:var(--accent);border-radius:999px}
+.app-root progress::-moz-progress-bar{background:var(--accent);border-radius:999px}
+.app-root .interview-focus .practice-card{max-width:760px;margin:auto;padding:24px}
+/* Editor: controles em superfície independente e A4 em mesa de trabalho. */
+.app-root .cv-studio .cv-metrics{border:1px solid var(--border);background:var(--bg);padding:12px 16px;gap:8px 20px;margin-bottom:16px;font-size:12px;align-items:center}
+.app-root .cv-draft{padding:16px;background:var(--subtle);gap:16px;margin-bottom:20px;border-radius:10px}
+.app-root .cv-draft strong{font-size:14px}
+.app-root .cv-draft p{font-size:13px}
+.app-root .cv-studio .editor{min-width:0;border:1px solid var(--border);border-radius:10px;background:var(--paper);padding:16px;scrollbar-width:thin;scrollbar-color:var(--strong-border) transparent}
+.app-root .cv-studio .cv-main-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;background:var(--subtle);border:1px solid var(--border);border-radius:9px;margin:0 0 16px}
+.app-root .cv-tabs button{min-height:36px;padding:6px 10px;font-size:12px;border:1px solid transparent;background:transparent;color:var(--muted);box-shadow:none}
+.app-root .cv-tabs button[aria-current],.app-root .cv-tabs button[aria-pressed=true],.app-root .cv-tabs button[aria-selected=true]{background:var(--paper);border-color:var(--strong-border);color:var(--ink);box-shadow:var(--shadow)}
+.app-root .cv-content-tabs{margin:0 0 16px;padding-bottom:8px;gap:4px}
+.app-root .cv-fields{gap:0 12px}
+.app-root .cv-fields .field{min-width:0}
+.app-root .cv-studio .editor-heading{padding-bottom:12px;margin:16px 0 12px;border-bottom:1px solid var(--divider)}
+.app-root .cv-studio .editor-heading p{font-size:13px;line-height:1.55}
+.app-root .cv-studio .cv-entry,.app-root .cv-studio .cv-control-group{border-radius:8px;padding:14px;margin:12px 0}
+.app-root .cv-studio .cv-entry-head{gap:8px;flex-wrap:wrap}
+.app-root .cv-studio .cv-move{flex-wrap:wrap;gap:4px}
+.app-root .cv-studio .cv-move button{min-height:34px;width:34px;padding:0}
+.app-root .cv-studio .cv-move button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-bg)}
+.app-root .cv-studio .cv-templates{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}
+.app-root .cv-studio .cv-template{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;padding:12px;min-height:140px;white-space:normal;border-color:var(--border)}
+.app-root .cv-template[aria-pressed=true]{border-color:var(--accent);background:var(--subtle);box-shadow:0 0 0 1px var(--accent)}
+.app-root .cv-template strong{font-size:13px;line-height:1.4}
+.app-root .cv-template small{font-size:11px;line-height:1.4}
+.app-root .cv-studio .template-mini{width:40px;height:54px}
+.app-root .cv-studio .cv-swatch{width:32px;min-height:32px;border-radius:8px;padding:0;box-shadow:none}
+.app-root .cv-studio .cv-swatch[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:2px}
+.app-root .cv-studio .cv-range{font-size:13px;gap:6px;margin:12px 0}
+.app-root .cv-studio .cv-stack-picker .cv-entry{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px}
+.app-root .cv-stack-picker .cv-entry>strong{font-size:13px;min-width:0;overflow-wrap:anywhere}
+.app-root .cv-stack-picker [role=listbox]{gap:6px;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg)}
+.app-root .cv-stack-picker [role=option][aria-current=true]{outline:1px solid var(--accent);outline-offset:1px}
+.app-root .cv-studio .resume-preview{position:static;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:10px;padding:20px;min-width:0;max-width:none}
+.app-root[data-theme=dark] .cv-studio .resume-preview{background:#1b2535;border-color:var(--border)}
+.app-root .cv-studio .preview-label{margin:0 0 16px;gap:12px;flex-wrap:wrap;font:500 12px/1.5 var(--body);color:var(--meta)}
+.app-root .cv-page-viewport{background:#fff;border-radius:1px;box-shadow:0 2px 5px #0f172a12,0 10px 30px #0f172a13;margin-inline:auto}
+.app-root .cv-page-stage{margin-inline:auto}
+.app-root .cv-document.cv-custom{background:#fff;border-radius:0}
+.app-root .cv-studio .cv-mobile-switch{padding:4px;gap:4px}
+.app-root .cv-studio .cv-mobile-switch button[aria-pressed=true]{border-color:var(--strong-border);background:var(--paper);box-shadow:var(--shadow)}
+}
+@media screen and (min-width:1150px){
+.app-root .cv-studio .cv-grid{grid-template-columns:440px minmax(0,1fr);gap:24px;align-items:start}
+.app-root .cv-studio .editor{max-height:clamp(440px,calc(100vh - 120px),920px);overflow-y:auto;overscroll-behavior:contain}
+.app-root .cv-studio .cv-main-tabs{position:sticky;top:-16px;z-index:2;box-shadow:0 2px 5px var(--paper)}
+}
+@media screen and (max-width:1149px){
+.app-root .top-navigation{gap:2px}
+.app-root .top-navigation button{padding-inline:9px}
+.app-root .cv-studio .cv-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media screen and (max-width:900px){
+.app-root .top-workspace .top-inner{grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding-top:4px}
+.app-root .top-workspace .top-navigation{grid-column:1/-1;grid-row:2;height:52px;justify-content:space-between;border-top:1px solid var(--divider);margin-top:4px}
+.app-root .top-navigation button{flex:1;min-height:40px;padding-inline:6px}
+.app-root .top-navigation button[aria-current]::after{bottom:-7px}
+.app-root .profile{grid-template-columns:48px minmax(0,1fr) auto}
+.app-root .counts{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--border);padding-top:12px}
+.app-root .counts>div:first-child{border-left:0;padding-left:0}
+.app-root .reset-button{grid-column:3;grid-row:1}
+.app-root .hero{gap:32px}
+.app-root .practice-grid{grid-template-columns:minmax(0,1fr)}
+.app-root .evidence-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:600px){
+.app-root .shell{width:calc(100% - 32px)}
+.app-root .app-shell{padding:16px 0 32px;gap:16px}
+.app-root .top-inner{min-height:60px;gap:8px}
+.app-root .top-right{gap:8px}
+.app-root .top-right .version{display:none}
+.app-root .top-navigation button{gap:3px;flex-direction:column;min-height:44px;padding:4px 2px;white-space:normal}
+.app-root .top-navigation .step-text strong{font-size:11px}
+.app-root .top-navigation button[aria-current]::after{bottom:-5px;left:6px;right:6px}
+.app-root .profile{grid-template-columns:48px minmax(0,1fr);padding:16px;gap:12px}
+.app-root .profile h2{font-size:16px!important}
+.app-root .profile .counts{grid-column:1/-1;grid-row:auto;gap:0}
+.app-root .counts>div{padding:0 10px}
+.app-root .counts strong{font-size:18px}
+.app-root .reset-button{grid-column:1/-1;grid-row:auto;justify-self:end}
+.app-root .session-tools{padding:12px;gap:8px}
+.app-root .session-tools>div{flex-basis:100%}
+.app-root .session-tools button{flex:1 1 auto;font-size:12px}
+.app-root .panel{padding:16px}
+.app-root .section-head{align-items:flex-start;gap:12px;margin-bottom:16px}
+.app-root .section-head h2{font-size:22px!important}
+.app-root .section-head>button{flex:1 1 100%}
+.app-root .repo-language-filter{flex:1 1 100%}
+.app-root .repo-toolbar>button{flex:1 1 auto}
+.app-root .repo-view-toolbar{margin:12px 0}
+.app-root .repo-view-switch{width:100%}
+.app-root .repo-view-switch button{flex:1;font-size:12px;min-height:40px}
+.app-root .repo,.app-root .repo-view-list .repo{padding:12px;gap:12px}
+.app-root .repo-view-grid{grid-template-columns:minmax(0,1fr)}
+.app-root .technical-toolbar{grid-template-columns:minmax(0,1fr);padding:12px}
+.app-root .evidence-pillar{padding:12px;min-height:104px}
+.app-root .evidence-pillar span{font-size:12px}
+.app-root .evidence-pillar strong{font-size:24px}
+.app-root .evidence-dossier,.app-root .practice-card,.app-root .job-input-card,.app-root .job-ranked,.app-root .match-grid article{padding:14px}
+.app-root .job-result-header{padding:14px}
+.app-root .cv-studio .editor{padding:12px}
+.app-root .cv-studio .cv-fields{grid-template-columns:1fr}
+.app-root .cv-studio .cv-templates{grid-template-columns:repeat(2,minmax(0,1fr))}
+.app-root .cv-studio .cv-template{min-height:132px;padding:10px}
+.app-root .cv-studio .resume-preview{padding:10px}
+.app-root .cv-studio .preview-label{font-size:11px;margin-bottom:10px}
+.app-root .cv-studio .cv-draft{padding:12px}
+.app-root .hero{grid-template-columns:minmax(0,1fr);padding:40px 0;gap:24px}
+.app-root .hero h1{font-size:40px}
+.app-root .preview-content{padding:16px}
+.app-root .benefits{grid-template-columns:minmax(0,1fr);gap:8px;padding-bottom:32px}
+.app-root .input-row{flex-wrap:wrap}
+.app-root .input-row input{flex:1 1 65%}
+.app-root .input-row .primary{width:100%}
+}
+@media print{
+.app-root .top-navigation{display:none!important}
+.app-root .cv-studio .editor{display:none!important}
+.app-root .cv-page-viewport,.app-root .cv-page-stage{margin:0!important;box-shadow:none!important}
+}

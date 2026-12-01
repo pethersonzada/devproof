@@ -210,3 +210,13 @@ test("Dossiês, simulação de entrevista e cinco modelos em desktop e celular",
  for(const [name,id] of [["Clássico ATS-Friendly","classic"],["Engenharia Moderna","modern"],["Executivo Minimalista","compact"],["Tech Lead / Arquitetura","lead"],["Editorial Compacto","editorial"]]){await page.getByRole("button",{name:new RegExp(name)}).click();await expect(page.locator("#print-resume")).toHaveClass(new RegExp("template-"+id));}
  await page.getByRole("button",{name:/Tech Lead/}).click();await page.getByRole("button",{name:"Visualizar Folha"}).click();await expect(page.locator(".cv-lead-main")).toBeVisible();await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);await page.emulateMedia({media:"print"});await expect(page.locator(".cv-lead-main")).toBeVisible();const pdf=await page.pdf({preferCSSPageSize:true});expect(pdf.subarray(0,5).toString()).toBe("%PDF-");
 });
+
+test("Sistema visual e navegação principal preservam a folha e os controles",async({page})=>{
+ await page.setViewportSize({width:1366,height:768});await page.goto("/");await page.getByRole("button",{name:"Experimentar sem GitHub"}).click();
+ const nav=page.getByRole("navigation",{name:"Etapas do DevProof"});await expect(nav).toBeVisible();await expect(nav.getByRole("button",{name:"Currículo",exact:true})).toHaveAttribute("aria-current","step");
+ await expect(page.locator(".app-root")).toHaveCSS("background-color","rgb(248, 250, 252)");await expect(page.locator(".profile-initial")).toHaveCSS("width","48px");
+ await expect(page.locator(".cv-studio .editor")).toHaveCSS("width","440px");await expect(page.locator(".cv-studio .editor")).toHaveCSS("overflow-y","auto");
+ await expect(page.locator(".cv-page-viewport")).toHaveCSS("background-color","rgb(255, 255, 255)");
+ await page.setViewportSize({width:390,height:844});await expect(nav).toBeVisible();await expect(page.locator(".editor")).toBeVisible();await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+ await page.getByRole("button",{name:"Visualizar Folha",exact:true}).click();await expect(page.locator("#print-resume")).toBeVisible();await page.emulateMedia({media:"print"});await expect(nav).toBeHidden();await expect(page.locator("#print-resume")).toBeVisible();
+});
